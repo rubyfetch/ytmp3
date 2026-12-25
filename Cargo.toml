@@ -1,0 +1,27 @@
+[package]
+name = "ytmp3"
+version = "1.0.0"
+edition = "2024"
+description = "Download YouTube audio as MP3 with a video frame embedded as cover art"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+colored = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+validator = { version = "0.21", features = ["derive"] }
+
+
+[package.metadata.scripts]
+build-windows = "cargo build --release --target x86_64-pc-windows-msvc"
+build-macos = "cargo build --release --target aarch64-apple-darwin"
+build-linux = "cargo build --release --target x86_64-unknown-linux-gnu"
+
+publish-homebrew = "bash scripts/publish-homebrew.sh"
+publish-apt-linux = "bash scripts/publish-apt-linux.sh"
+publish-scoop = "powershell -ExecutionPolicy Bypass -File scripts/publish-scoop.ps1"
+
+add-macos = "sudo install -m 755 'target/aarch64-apple-darwin/release/ytmp3' '/usr/local/bin/ytmp3'"
